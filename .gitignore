@@ -1,0 +1,10 @@
+# Archivos locales
+.env
+.databricks/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Los PDFs de las fuentes NO se suben al repo (derechos de autor / licencias).
+# Solo se documenta su origen en fuentes/LISTA_DE_FUENTES.md
+*.pdf
