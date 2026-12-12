@@ -1,43 +1,44 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
-# MAGIC # 00 · Configuración común
-# MAGIC Este notebook reemplaza al `Lab_Setup` del curso. Todos los demás notebooks lo ejecutan con `%run ./00_config`.
+# MAGIC # 00_Configuración
+# MAGIC Aquí se definen los nombres de catálogo, esquema, volúmenes, tablas, índice y modelos.
+# MAGIC Si algo requiere un cambio se debe hacer aquí.
 # MAGIC
-# MAGIC Aquí se definen **en un solo lugar** los nombres de catálogo, esquema, volúmenes, tablas, índice y modelos.
-# MAGIC Si algo cambia (por ejemplo el modelo de embeddings), se cambia aquí.
-# MAGIC
-# MAGIC **Después de ejecutarlo**, sube tus PDFs al volumen `docs` (Catalog → tu esquema → Volumes → docs → *Upload to this volume*).
+# MAGIC Después de ejecutarlo, sube la documentación (PDFs) al volumen **docs**                                                         
+# MAGIC (Catalog → nombre_esquema → Volumes → docs → Upload to this volume).
 
 # COMMAND ----------
 
-# ── Nombres del proyecto ───────────────────────────────────────────────
+# _____________________ Florencio Chatbot _____________________
 CATALOG = spark.sql("SELECT current_catalog()").collect()[0][0]
-SCHEMA = "huerta_urbana"
+SCHEMA = "florencio_bot"
 
-DOCS_VOLUME = "docs"   # aquí van tus PDFs
-IMGS_VOLUME = "imgs"   # aquí deja imágenes el parser de documentos
+DOCS_VOLUME = "docs"   # Aquí van la documentación
+IMGS_VOLUME = "imgs"   # Aquí deja imágenes el parser de documentos
 
-# Tablas del medallón
+# Tablas
 BRONZE_TABLE = "bronze_docs_raw"
 SILVER_TABLE = "silver_docs_parsed"
 GOLD_TABLE = "gold_docs_chunked"
 
 # Vector Search
-# TODO: si en clase ya creaste un endpoint ("vs_endpoint"), REÚSALO (en cuenta free probablemente hay pocos endpoints permitidos).
+# TODO
 VS_ENDPOINT_NAME = "vs_endpoint"
-VS_INDEX_NAME = f"{CATALOG}.{SCHEMA}.huerta_vs_index"
+VS_INDEX_NAME = f"{CATALOG}.{SCHEMA}.florencio_vs_index"
 
 # Modelos
-# TODO (importante): este modelo de embeddings es el del curso y es en INGLÉS.
-# Tus fuentes están en español: revisa en "Serving" si tu cuenta tiene uno multilingüe y cámbialo aquí.
 EMBEDDING_MODEL = "databricks-gte-large-en"
-PARSER_LLM = "databricks-gpt-oss-20b"      # convierte el PDF parseado en texto limpio (Plata)
-AGENT_LLM = "databricks-gpt-oss-120b"      # el "cerebro" del agente
+PARSER_LLM = "databricks-gpt-oss-20b"      # Convierte el PDF parseado en texto limpio (Plata)
+AGENT_LLM = "databricks-gpt-oss-120b"      # El cerebro del agente
 
 # Agente registrado en Unity Catalog
-UC_MODEL_NAME = f"{CATALOG}.{SCHEMA}.huerta_agent"
+UC_MODEL_NAME = f"{CATALOG}.{SCHEMA}.florencio_agent"
 
-# ── Crear esquema y volúmenes (si no existen) ─────────────────────────
+# ____ Crear esquema y volúmenes _____
 spark.sql(f"USE CATALOG {CATALOG}")
 spark.sql(f"CREATE SCHEMA IF NOT EXISTS {SCHEMA}")
 spark.sql(f"USE SCHEMA {SCHEMA}")

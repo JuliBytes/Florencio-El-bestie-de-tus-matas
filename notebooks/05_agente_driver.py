@@ -1,13 +1,8 @@
 # Databricks notebook source
 # MAGIC %md
-# MAGIC # 05 · Agente — probar, registrar y desplegar
-# MAGIC Equivale a `2.4 driver (dphone_agent)`. El código del agente vive en `agent.py` (misma carpeta).
+# MAGIC # 05_Agente
+# MAGIC El código del agente vive en **agent.py**
 # MAGIC
-# MAGIC **Antes de correr, abre `agent.py` y revisa:** `CATALOG`, `SCHEMA`, `VS_INDEX_NAME` y el `SYSTEM_PROMPT`
-# MAGIC (la personalidad del chat: aquí es donde se vuelve *tuyo*).
-# MAGIC
-# MAGIC Pasos: probar → (evaluar en el notebook 06) → registrar en Unity Catalog → desplegar.
-# MAGIC Despliega **cerca de la demo**: el endpoint se apaga tras un tiempo sin uso (el profe mencionó ~24 h) y la primera llamada tarda más.
 
 # COMMAND ----------
 

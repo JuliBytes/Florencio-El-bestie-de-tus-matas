@@ -1,13 +1,13 @@
 # Databricks notebook source
 # MAGIC %md
-# MAGIC # 01 · Bronce — ingesta de los documentos tal cual
-# MAGIC **Idea:** Bronce guarda los archivos **sin transformar** (como llegan) más la fecha de ingesta.
-# MAGIC Es el equivalente a `1.1A Data Prep (Bronze)` del curso, apuntando a *tus* PDFs.
+# MAGIC # 01_Bronce
+# MAGIC Bronce guarda la documentación (PDFs) sin transformar.
 # MAGIC
-# MAGIC **Antes de correr:** sube tus PDFs al volumen `docs` (ver `00_config`).
+# MAGIC Antes de correr, los PDFs deben estar subidos en el volumen **docs** (ver **00_confi**g).
 
 # COMMAND ----------
 
+# MAGIC
 # MAGIC %run ./00_config
 
 # COMMAND ----------
@@ -24,7 +24,7 @@ from pyspark.sql.functions import current_timestamp
 
 docs_raw_df = (
     spark.read.format("binaryfile")
-    .option("pathGlobFilter", "*.pdf")          # solo PDFs
+    .option("pathGlobFilter", "*.pdf")          #solo PDFs
     .load(DOCS_PATH)
     .withColumn("ingestion_time", current_timestamp())
 )

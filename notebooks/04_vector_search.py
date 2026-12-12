@@ -1,10 +1,8 @@
 # Databricks notebook source
 # MAGIC %md
-# MAGIC # 04 · Vector Search — crear el índice de búsqueda
-# MAGIC **Idea:** cada chunk de Oro se convierte en números (*embedding*) y se guarda en un índice. Cuando alguien pregunta,
-# MAGIC la pregunta también se convierte en números y se buscan los chunks más parecidos. Equivale a `1.2 Creating Vector Search`.
-# MAGIC
-# MAGIC ⚠️ Es la etapa que más puede toparse con **límites de la cuenta free**. Pruébala temprano.
+# MAGIC # 04_Vector Search
+# MAGIC Cada chunk de Oro se convierte en números (**embedding**) y se guarda en un índice. Cuando alguien pregunta,
+# MAGIC la pregunta también se convierte en números y se buscan los chunks más parecidos.
 
 # COMMAND ----------
 
@@ -24,7 +22,7 @@ from databricks.vector_search.client import VectorSearchClient
 
 vs_client = VectorSearchClient(disable_notice=True)
 
-# Reutiliza el endpoint si ya existe (por ejemplo, el de clase); si no, lo crea
+# Reutiliza el endpoint si ya existe sino lo crea
 if vs_client.endpoint_exists(VS_ENDPOINT_NAME):
     vs_client.wait_for_endpoint(VS_ENDPOINT_NAME)
 else:
@@ -76,18 +74,18 @@ def buscar(pregunta, k=4, tipo=None):
         print(chunk[:400].replace("\n", " "))
         print()
 
-# Búsqueda semántica (por significado)
-buscar("¿Cómo hago compost con residuos de cocina?")
+# Búsqueda semántica (Por significado)
+buscar("Cómo hago compost con residuos de cocina?")
 
 # COMMAND ----------
 
-# Búsqueda híbrida (significado + palabras exactas): útil con nombres de plagas o plantas
-buscar("pulgón en hojas de hortalizas", tipo="hybrid")
+# Búsqueda híbrida (Significado + Palabras EXACTAS como por ejemplo nombres de plagas o plantas)
+buscar("Pulgón en hojas de hortalizas", tipo="hybrid")
 
 # COMMAND ----------
 
-# TODO: agrega aquí 3 o 4 preguntas más de tu tema y revisa si los chunks recuperados tienen sentido
-buscar("¿Qué necesita una huerta en un balcón?")
+# TODO: Preguntas del tema para saber si los chunks recuperados tienen sentido
+buscar("Qué necesita una huerta en un balcón?")
 
 # COMMAND ----------
 

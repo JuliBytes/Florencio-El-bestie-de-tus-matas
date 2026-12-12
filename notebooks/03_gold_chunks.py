@@ -1,11 +1,13 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
-# MAGIC # 03 · Oro — partir el texto en chunks
-# MAGIC **Idea:** el texto limpio se parte en trozos (*chunks*) con un `id`. Esta tabla es la que se indexa para la búsqueda.
-# MAGIC Equivale a `1.1C Data Prep (Gold)`.
+# MAGIC # 03_Oro
+# MAGIC El texto limpio se parte en pedazos (chunks) con un **id**. Esta tabla es la que se indexa para la búsqueda.
 # MAGIC
-# MAGIC **Decisión de diseño (para la bitácora):** tamaño del chunk y *overlap*. No hay número mágico:
-# MAGIC chunks muy pequeños pierden contexto; muy grandes son caros y diluyen la respuesta. Prueba valores y anota qué cambió.
+# MAGIC No hay un tamaño del chunk y overlap determinados. Sí son chunks muy pequeños pierden contexto y si son muy grandes diluyen la respuesta.
 
 # COMMAND ----------
 
@@ -21,9 +23,9 @@ dbutils.library.restartPython()
 
 # COMMAND ----------
 
-# ── Parámetros de chunking (¡experimenta!) ─────────────────────────────
-CHUNK_SIZE = 1500      # caracteres por chunk (valor del curso)
-CHUNK_OVERLAP = 150    # caracteres repetidos entre chunks vecinos (valor del curso)
+# Parámetros chunks experimentales
+CHUNK_SIZE = 1500      # Caracteres por chunk
+CHUNK_OVERLAP = 150    # Caracteres repetidos entre chunks vecinos
 
 # COMMAND ----------
 
@@ -64,7 +66,7 @@ df_chunks = (
     silver_df
     .withColumn("chunk", explode(get_chunks("plain_text")))
     .select("path", "chunk")
-    .withColumn("source_name", regexp_extract("path", r"([^/]+)$", 1))   # nombre del archivo, útil para citar
+    .withColumn("source_name", regexp_extract("path", r"([^/]+)$", 1))   # Nombre del archivo, útil para citar
     .withColumn("id", monotonically_increasing_id())
 )
 
